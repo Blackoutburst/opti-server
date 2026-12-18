@@ -403,6 +403,7 @@ void serverWrite(TCP_CLIENT* client, U8* buffer, U32 size) {
         }
 
         TCP_CLIENT* client = addClient(clientSocket);
+        clientSendIdentification(client);
         HANDLE thread = startThread(serverRead, client);
         client->thread = thread;
     }
@@ -420,6 +421,7 @@ void serverWrite(TCP_CLIENT* client, U8* buffer, U32 size) {
         }
 
         TCP_CLIENT* client = addClient(clientSocket);
+        clientSendIdentification(client);
         pthread_t thread = startThread(serverRead, client);
         client->thread = thread;
     }
